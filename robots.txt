@@ -1,6 +1,5 @@
-# Replace https://thansagak-pixel.github.io/handykit/ with your final GitHub Pages URL before deployment.
+# Production URL configured for GitHub Pages: https://thansagak-pixel.github.io/handykit/
 User-agent: *
 Allow: /
 
-# Replace https://thansagak-pixel.github.io/handykit/sitemap.xml with your final GitHub Pages URL before deployment.
 Sitemap: https://thansagak-pixel.github.io/handykit/sitemap.xml

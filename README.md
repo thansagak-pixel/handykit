@@ -64,7 +64,7 @@ Read [privacy.html](privacy.html) for the full page.
 4. Under **Build and deployment**, set **Source** to **Deploy from a branch**.
 5. Choose the branch, usually `main`, and the folder `/ (root)`. Save.
 6. Wait for the Pages deployment to finish, then open the supplied GitHub Pages URL.
-7. Replace `thansagak-pixel` with your actual GitHub username in:
+7. Production URLs are already configured as `https://thansagak-pixel.github.io/handykit/`. If you change your GitHub username or use a custom domain, update this URL in:
    - `index.html` (canonical and Open Graph URL)
    - `privacy.html` (canonical and Open Graph URL)
    - each file in `tools/*/index.html` (canonical and Open Graph URL)
