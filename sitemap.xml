@@ -1,0 +1,25 @@
+<!-- Replace every https://YOUR-USERNAME.github.io/handykit/ value with your final GitHub Pages URL before deployment. -->
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://YOUR-USERNAME.github.io/handykit/</loc>
+  </url>
+  <url>
+    <loc>https://YOUR-USERNAME.github.io/handykit/tools/text-cleaner/</loc>
+  </url>
+  <url>
+    <loc>https://YOUR-USERNAME.github.io/handykit/tools/word-counter/</loc>
+  </url>
+  <url>
+    <loc>https://YOUR-USERNAME.github.io/handykit/tools/percentage-calculator/</loc>
+  </url>
+  <url>
+    <loc>https://YOUR-USERNAME.github.io/handykit/tools/random-team-generator/</loc>
+  </url>
+  <url>
+    <loc>https://YOUR-USERNAME.github.io/handykit/tools/time-zone-converter/</loc>
+  </url>
+  <url>
+    <loc>https://YOUR-USERNAME.github.io/handykit/privacy.html</loc>
+  </url>
+</urlset>

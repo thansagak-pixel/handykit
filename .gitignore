@@ -1,0 +1,10 @@
+# AndroidHarness runtime artifacts
+.harness/
+
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+*.swp
+*~
