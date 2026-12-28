@@ -1,6 +1,6 @@
-# Replace https://YOUR-USERNAME.github.io/handykit/ with your final GitHub Pages URL before deployment.
+# Replace https://thansagak-pixel.github.io/handykit/ with your final GitHub Pages URL before deployment.
 User-agent: *
 Allow: /
 
-# Replace https://YOUR-USERNAME.github.io/handykit/sitemap.xml with your final GitHub Pages URL before deployment.
-Sitemap: https://YOUR-USERNAME.github.io/handykit/sitemap.xml
+# Replace https://thansagak-pixel.github.io/handykit/sitemap.xml with your final GitHub Pages URL before deployment.
+Sitemap: https://thansagak-pixel.github.io/handykit/sitemap.xml
