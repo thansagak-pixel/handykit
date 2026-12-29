@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unit Converter — Length, Weight, Volume &amp; Temperature | HandyKit</title>
+  <meta name="description" content="Convert length, weight, volume, and temperature between common units locally in your browser.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fafafa">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/css/styles.css?v=v1">
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('handykit-theme');
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = (stored === 'dark' || stored === 'light') ? stored : (prefersDark ? 'dark' : 'light');
+      } catch (error) { document.documentElement.dataset.theme = 'light'; }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../index.html" aria-label="HandyKit home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>
+        </span>
+        <span>HandyKit</span>
+      </a>
+      <nav class="main-nav" aria-label="Main">
+        <a href="../../index.html">Home</a>
+        <a href="../../index.html#all-tools">Tools</a>
+        <a href="../../privacy.html">Privacy</a>
+      </nav>
+      <button class="theme-toggle" data-theme-toggle type="button" aria-label="Switch to dark theme">Dark</button>
+    </div>
+  </header>
+
+  <main class="container" id="main">
+    <div class="tool-header">
+      <h1>Unit Converter</h1>
+      <p class="tool-desc">Convert length, weight, volume, and temperature between common units.</p>
+      <div class="tool-meta"><span>Runs locally</span><span>No uploads</span><span>No sign-up</span></div>
+    </div>
+
+    <div class="tool-workspace">
+      <section class="tool-panel" aria-labelledby="input-heading">
+        <h2 id="input-heading">Value</h2>
+        <div class="field">
+          <label class="field-label" for="category">Category</label>
+          <select id="category">
+            <option value="length">Length</option>
+            <option value="mass">Weight / mass</option>
+            <option value="volume">Volume</option>
+            <option value="temperature">Temperature</option>
+          </select>
+        </div>
+        <div class="field" style="margin-top: var(--space-3);">
+          <label class="field-label" for="value">Amount</label>
+          <input id="value" type="number" step="any" value="1">
+        </div>
+        <div class="field" style="margin-top: var(--space-3);">
+          <label class="field-label" for="from-unit">From</label>
+          <select id="from-unit"></select>
+        </div>
+        <div class="field" style="margin-top: var(--space-3);">
+          <label class="field-label" for="to-unit">To</label>
+          <select id="to-unit"></select>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="convert-btn" type="button">Convert</button>
+          <button class="btn btn-secondary" id="clear-btn" type="button">Reset</button>
+        </div>
+        <p id="status" class="status" role="status" aria-live="polite">Choose a category and units, then convert.</p>
+      </section>
+
+      <section class="tool-panel" aria-labelledby="output-heading">
+        <h2 id="output-heading">Result</h2>
+        <div class="field">
+          <label class="field-label" for="output-text">Converted value</label>
+          <textarea id="output-text" rows="3" readonly placeholder="Your converted value will appear here."></textarea>
+        </div>
+        <p id="output-meta" class="form-hint">No conversion yet.</p>
+        <div class="btn-row">
+          <button class="btn btn-secondary" id="copy-btn" type="button" disabled>Copy result</button>
+        </div>
+        <p id="copy-status" class="status" role="status" aria-live="polite"></p>
+      </section>
+    </div>
+
+    <div class="container" style="margin-top: var(--space-4);">
+      <section class="panel" aria-labelledby="help-heading">
+        <h2 id="help-heading">Conversion rules</h2>
+        <details>
+          <summary>Read the details</summary>
+          <ul>
+            <li>Length uses meters as the base: mm, cm, m, km, in, ft, yd, mi.</li>
+            <li>Weight uses kilograms: mg, g, kg, lb, oz.</li>
+            <li>Volume uses liters: ml, l, m3, ft3, gal.</li>
+            <li>Temperature converts between Celsius, Fahrenheit, and Kelvin using offset formulas.</li>
+            <li>Processing happens in your browser. No values are uploaded or stored.</li>
+          </ul>
+        </details>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <a class="footer-brand" href="../../index.html" aria-label="HandyKit home">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>
+            </span>
+            <span>HandyKit</span>
+          </a>
+          <p class="footer-note">HandyKit keeps processing local. Your text is not uploaded or stored.</p>
+        </div>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="../../privacy.html">Privacy</a>
+          <a href="../../index.html#tools">Tools</a>
+        </nav>
+      </div>
+      <p class="footer-note">© <span data-year>2026</span> HandyKit.</p>
+    </div>
+  </footer>
+
+  <script src="../../assets/js/common.js?v=v1" defer></script>
+  <script src="../../assets/js/tools/unit-converter.js?v=v1" defer></script>
+</body>
+</html>

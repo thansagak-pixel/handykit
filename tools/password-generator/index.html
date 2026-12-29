@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Password Generator — Strong Passwords | HandyKit</title>
+  <meta name="description" content="Generate a random password with uppercase, lowercase, numbers, and symbols. Processed locally in your browser.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fafafa">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/css/styles.css?v=v1">
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('handykit-theme');
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = (stored === 'dark' || stored === 'light') ? stored : (prefersDark ? 'dark' : 'light');
+      } catch (error) { document.documentElement.dataset.theme = 'light'; }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../index.html" aria-label="HandyKit home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>
+        </span>
+        <span>HandyKit</span>
+      </a>
+      <nav class="main-nav" aria-label="Main">
+        <a href="../../index.html">Home</a>
+        <a href="../../index.html#all-tools">Tools</a>
+        <a href="../../privacy.html">Privacy</a>
+      </nav>
+      <button class="theme-toggle" data-theme-toggle type="button" aria-label="Switch to dark theme">Dark</button>
+    </div>
+  </header>
+
+  <main class="container" id="main">
+    <div class="tool-header">
+      <h1>Password Generator</h1>
+      <p class="tool-desc">Create a random password with the character types you choose.</p>
+      <div class="tool-meta"><span>Runs locally</span><span>No uploads</span><span>No sign-up</span></div>
+    </div>
+
+    <div class="tool-workspace">
+      <section class="tool-panel" aria-labelledby="input-heading">
+        <h2 id="input-heading">Settings</h2>
+        <div class="field">
+          <label class="field-label" for="length">Password length: <span id="length-value">20</span></label>
+          <input id="length" type="range" min="8" max="64" step="1" value="20">
+        </div>
+        <div class="options" style="margin-top: var(--space-3);">
+          <label class="option"><input type="checkbox" id="use-upper" checked><span class="option-text"><strong>Uppercase letters</strong><small>A–Z</small></span></label>
+          <label class="option"><input type="checkbox" id="use-lower" checked><span class="option-text"><strong>Lowercase letters</strong><small>a–z</small></span></label>
+          <label class="option"><input type="checkbox" id="use-numbers" checked><span class="option-text"><strong>Numbers</strong><small>0–9</small></span></label>
+          <label class="option"><input type="checkbox" id="use-symbols" checked><span class="option-text"><strong>Symbols</strong><small>!@#$%^&amp;*()</small></span></label>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="generate-btn" type="button">Generate password</button>
+          <button class="btn btn-secondary" id="clear-btn" type="button">Clear</button>
+        </div>
+        <p id="status" class="status" role="status" aria-live="polite">Choose settings and generate a password.</p>
+      </section>
+
+      <section class="tool-panel" aria-labelledby="output-heading">
+        <h2 id="output-heading">Result</h2>
+        <div class="field">
+          <label class="field-label" for="output-text">Password</label>
+          <textarea id="output-text" rows="4" readonly placeholder="Your password will appear here."></textarea>
+        </div>
+        <p id="strength" class="form-hint">No password yet.</p>
+        <div class="btn-row">
+          <button class="btn btn-secondary" id="copy-btn" type="button" disabled>Copy password</button>
+        </div>
+        <p id="copy-status" class="status" role="status" aria-live="polite"></p>
+      </section>
+    </div>
+
+    <div class="container" style="margin-top: var(--space-4);">
+      <section class="panel" aria-labelledby="help-heading">
+        <h2 id="help-heading">Password safety</h2>
+        <details>
+          <summary>Read the important notes</summary>
+          <ul>
+            <li>Passwords are generated with a cryptographic random number generator when available.</li>
+            <li>A longer password with several character types is generally stronger than a short one.</li>
+            <li>Do not reuse passwords, and store them in a password manager.</li>
+            <li>This tool does not transmit or store passwords. Avoid pasting generated passwords into shared screens.</li>
+          </ul>
+        </details>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <a class="footer-brand" href="../../index.html" aria-label="HandyKit home">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>
+            </span>
+            <span>HandyKit</span>
+          </a>
+          <p class="footer-note">HandyKit keeps processing local. Your text is not uploaded or stored.</p>
+        </div>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="../../privacy.html">Privacy</a>
+          <a href="../../index.html#tools">Tools</a>
+        </nav>
+      </div>
+      <p class="footer-note">© <span data-year>2026</span> HandyKit.</p>
+    </div>
+  </footer>
+
+  <script src="../../assets/js/common.js?v=v1" defer></script>
+  <script src="../../assets/js/tools/password-generator.js?v=v1" defer></script>
+</body>
+</html>
